@@ -1,0 +1,23 @@
+---
+layout: portfolio
+---
+{% if page.collection == 'posts' %}
+{% if page.jp_keys contains 'notes' %}{% assign parent = 'Reading Notes' %}
+{% elsif page.jp_keys contains 'history' %}{% assign parent = 'Journal' %}
+{% elsif page.jp_keys contains 'development' %}{% assign parent = 'Projects' %}
+{% else %}{% assign parent = 'All posts' %}{% endif %}
+<article{% if page.paper_note %} class="paper-note"{% endif %} lang="{{ page.lang | default: site.lang }}">
+<a class="back" href="{% if parent == 'All posts' %}/browse/recent/{% else %}/{{ parent | slugify }}/{% endif %}">← {{ parent }}</a>
+<h1>{{ page.title | escape }}</h1>
+<div class="metadata"><time class="dt-published" datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time> · {% if page.paper_note %}{{ page.read_minutes }} min read{% else %}{{ content | strip_html | number_of_words | divided_by: 210 | plus: 1 }} min read{% endif %}</div>
+<aside id="outline" hidden><nav aria-label="On this page"><strong>On this page</strong></nav></aside>
+<div class="prose">{{ content | replace: '<img ', '<img loading="lazy" ' }}</div>
+<nav class="adjacent" aria-label="More posts">{% if page.previous %}<a href="{{ page.previous.url }}"><small>← Previous</small>{{ page.previous.title | escape }}</a>{% endif %}
+{% if page.next %}<a href="{{ page.next.url }}"><small>Next →</small>{{ page.next.title | escape }}</a>{% endif %}</nav></article>
+{% else %}
+<div class="page"><h1>{% if page.url == "/history/" %}Journal map{% else %}{{ page.title | escape }}{% endif %}</h1>
+{% if page.url == '/history/' %}<div class="filters">
+{% for place in site.pages %}{% if place.content contains 'history-country-map' %}<a href="{{ place.url }}">{{ place.title | escape }}</a>{% endif %}{% endfor %}<a href="/history/guam/">Guam</a>
+</div>{% endif %}
+{{ content }}</div>
+{% endif %}

@@ -1,0 +1,32 @@
+- name: Remote Feeling Mimicking Chair
+  url: /projects/Remote-Feeling-Mimicking-Chair/
+  category: Robotics & Real-Time Control
+  image: expo.jpg
+  position: 56% 100%
+  alt: Jeongsoo presenting the motion platform and its three linear actuators at the Design Expo
+  summary: A pair of chairs that transmit seat tilt and vibration in real time.
+  description: A dual-chair haptic teleoperation system that reproduces motion and vibration through a three-actuator platform.
+  specs:
+    - [Platform, 3 linear actuators]
+    - [Tilt range, ±15°]
+    - [Actuator speed, ≈84 mm/s]
+    - [Load listed in CV, 500 N]
+  technologies: [ESP32, Inverse Kinematics, Motor Control, BTS7960]
+- name: Cercare Medical
+  url: /projects/ML-Based-Series-Type-Detection/
+  category: Medical Imaging & Machine Learning
+  image: cercare_1.jpg
+  position: 32% 20%
+  alt: Jeongsoo at his workstation during the Cercare Medical internship in Denmark
+  summary: Classifying MR and CT series from DICOM metadata and flagging uncertain predictions.
+  description: During my internship in Denmark, I built a pipeline to classify MR and CT series from DICOM headers and flag low-confidence predictions for radiologist review.
+  technologies: [DICOM, Medical Imaging, Gradient Boosting]
+- name: Anti-Drone Detection
+  url: /projects/Anti-Drone-FMCW/
+  category: Machine Learning & Sensor Fusion
+  image: army.jpg
+  position: 49% 29%
+  alt: Jeongsoo in uniform during his military service in South Korea
+  summary: Identifying drones from radar signatures. Third place nationally in the AI Capacity Competition.
+  description: I compared machine learning and deep learning models on radar and micro-Doppler data. The project earned the AI Capacity Competition Talent Award, placing third nationally.
+  technologies: [FMCW Radar, Micro-Doppler, ML / DL]

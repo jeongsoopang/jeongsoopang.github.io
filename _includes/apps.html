@@ -1,0 +1,9 @@
+<div class="products">
+{% assign names = 'Hanziary|HangeulON' | split: '|' %}
+{% for name in names %}{% assign slug = name | downcase %}
+<a class="product {{ slug }}" href="/ios-android/{{ slug }}/">
+<div class="app-info"><img width="48" height="48" src="/assets/v3/{{ slug }}-icon.jpg" alt="">
+<h3>{{ name }}</h3><p>{% if forloop.first %}Learn Chinese through handwriting.{% else %}Learn Korean through <span style="white-space:nowrap">K-pop.</span>{% endif %}</p></div>
+<div class="device"><div><img src="/assets/v3/{{ slug }}.jpg" alt="{{ name }} handwriting practice screen"></div></div>
+</a>
+{% endfor %}</div>

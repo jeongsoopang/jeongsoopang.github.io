@@ -1,0 +1,20 @@
+---
+layout: portfolio
+title: Reading Notes
+section: Reading Notes
+permalink: /reading-notes/
+---
+<div class="page" id="reading"><h1>Reading Notes</h1>
+<p class="lead">My notes on papers I’ve read and topics I’m studying.</p>
+<div class="filters" role="group" aria-label="Topic">
+<button data-filter="notes" aria-pressed="true">All Notes</button>
+{% assign topics = 'Drone Papers|World-Model Papers|AI|Drone|Operating Systems|Bayesian' | split:'|' %}
+{% for name in topics %}{% assign key=name | slugify %}{% if name == 'Operating Systems' %}{% assign key='os' %}{% endif %}
+{% assign matches=site.posts | where_exp: 'p','p.jp_keys contains key' %}
+{% if matches.size > 0 %}<button data-filter="{{ key }}" aria-pressed="false">{{ name }}</button>{% endif %}
+{% endfor %}</div>
+<div id="years" role="group" aria-label="Paper year" class="filters">
+<button data-filter="" aria-pressed="true">All years</button>
+{% for i in (2022..2026) reversed %}<button data-filter="{{ i }}" aria-pressed="false">{{ i }}</button>{% endfor %}</div>
+<p class="metadata" role="status"></p>
+{% include jp-grid.html topic="notes" %}</div>

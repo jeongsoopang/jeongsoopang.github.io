@@ -1,0 +1,4 @@
+<div class="page"><h1>{{ include.title }}</h1>
+{% assign groups=include.groups | sort %}
+<div class="filters">{% for g in groups %}<a href="#{{ g[0] | slugify: 'pretty' }}">{{ g[0] | escape }} ({{ g[1].size }})</a>{% endfor %}</div>
+{% for g in groups %}<section class="block" id="{{ g[0] | slugify: 'pretty' }}"><h2>{{ g[0] | escape }}</h2><div class="rows">{% for post in g[1] %}{% include row.html %}{% endfor %}</div></section>{% endfor %}</div>

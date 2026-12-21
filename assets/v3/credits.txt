@@ -1,0 +1,8 @@
+Portfolio V3
+
+Inter, Pretendard and JetBrains Mono are distributed under the SIL Open Font License 1.1. See the accompanying license files.
+MathJax 3.2.2 — Apache License 2.0 (MathJax-LICENSE.txt)
+Leaflet 1.9.4 — BSD 2-Clause (leaflet/LICENSE)
+Map geometry — Natural Earth, public domain. The site uses the existing local GeoJSON dataset.
+Hanziary and HangeulON — Creo Labs. Icons and screenshots from the App Store listings for apps 6824007373 and 6840554413. The portfolio shows a cropped view of the original screenshots.
+Source Serif 4 — SIL Open Font License 1.1 (../v31/SourceSerif-LICENSE.txt)

@@ -16,7 +16,7 @@
 
 <div class="history-cards">
   {%- for post in filtered -%}
-    {%- assign cover = post.cover | default: post.header.teaser | default: "" -%}
+    {%- assign cover = post.gallery_photo | default: "" -%}
     <a class="history-card"
        href="{{ post.url | relative_url }}"
        data-city="{{ post.city | default: '' | escape }}"
@@ -24,11 +24,11 @@
        data-lng="{{ post.lng | default: '' }}"
        data-url="{{ post.url | relative_url }}">
 
-      {%- if cover != "" -%}
+      {%- unless cover == "" or cover contains "/cover.jpg" -%}
       <div class="history-card__image">
         <img src="{{ cover | relative_url }}" alt="{{ post.title | escape }}">
       </div>
-      {%- endif -%}
+      {%- endunless -%}
 
       <div class="history-card__body">
         <div class="history-card__title">{{ post.title }}</div>

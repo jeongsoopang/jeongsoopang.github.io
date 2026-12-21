@@ -1,0 +1,28 @@
+<div class="engineering{% if include.compact %} engineering--compact{% endif %}">
+{% for project in site.data.engineering %}
+  {% assign post = site.posts | where: "url", project.url | first %}
+  {% assign feature = false %}
+  {% if forloop.first and include.compact != true %}{% assign feature = true %}{% endif %}
+  <a class="work{% if feature %} work--feature{% endif %}" href="{{ post.url }}" aria-labelledby="work-{{ forloop.index }}">
+    <div class="work-photo">
+      <img src="/assets/images/{{ project.image }}" alt="{{ project.alt | escape }}" style="object-position:{{ project.position }}"{% if feature %} fetchpriority="high"{% else %} loading="lazy"{% endif %}>
+    </div>
+    <div class="work-body">
+      <div class="work-meta"><span>{{ project.category | escape }}</span><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y' }}</time></div>
+      <h3 id="work-{{ forloop.index }}">{{ project.name | escape }}</h3>
+      {% if include.compact %}
+        <p>{{ project.summary | escape }}</p>
+      {% else %}
+        <p>{{ project.description | escape }}</p>
+        {% if project.specs %}
+        <dl class="work-specs">
+          {% for spec in project.specs %}<div><dt>{{ spec[0] }}</dt><dd>{{ spec[1] }}</dd></div>{% endfor %}
+        </dl>
+        {% endif %}
+        <ul class="work-tech" aria-label="Technologies">{% for item in project.technologies %}<li>{{ item | escape }}</li>{% endfor %}</ul>
+      {% endif %}
+      <span class="work-link">Explore project <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></span>
+    </div>
+  </a>
+{% endfor %}
+</div>

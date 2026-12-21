@@ -3,8 +3,8 @@
 # -------------------------------------------------------------------
 lang: en
 locale: en-US
-title: "Jeongsoo's Blog"
-description: "Robotics / UAV / AI notes, projects, and life logs."
+title: "Jeongsoo Pang"
+description: "Robotics, engineering projects, language learning apps and reading notes by Jeongsoo Pang."
 url: "https://jeongsoopang.github.io"
 baseurl: ""   # keep empty for <username>.github.io
 
@@ -21,8 +21,6 @@ extra_css:
 # -------------------------------------------------------------------
 markdown: kramdown
 permalink: /:categories/:title/
-paginate: 5
-paginate_path: /page:num/
 
 # Math support (Kramdown + MathJax)
 kramdown:
@@ -42,7 +40,6 @@ mathjax: true
 # Plugins
 # -------------------------------------------------------------------
 plugins:
-  - jekyll-paginate
   - jekyll-sitemap
   - jekyll-feed
   - jekyll-include-cache
@@ -100,11 +97,8 @@ defaults:
       author_profile: true
 
 # -------------------------------------------------------------------
-# Pages collection
+# Include legacy pages once without duplicating them as a collection
 # -------------------------------------------------------------------
-collections:
-  pages:
-    output: true
 
 include:
   - _pages

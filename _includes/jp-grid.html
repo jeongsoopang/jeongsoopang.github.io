@@ -1,15 +1,3 @@
-{% assign matches = site.posts | where_exp: "doc", "doc.jp_keys contains include.topic" %}
-{% if include.home %}{% assign matches = matches | slice: 0,4 %}{% endif %}
-<div class="jp-grid" data-topic="{{ include.topic }}">
-{% for doc in matches %}
-{% assign cover = doc.jp_cover | default: doc.header.teaser | default: doc.header.image %}
-<a class="jp-card" href="{{ doc.url | relative_url }}">
-  <div class="jp-cover">
-    <span aria-hidden="true">{{ doc.categories | last | default: 'Post' | replace: '-', ' ' | upcase | escape }}</span>
-    {% if cover %}<img loading="lazy" alt="" src="{{ cover | relative_url | escape }}" onerror="this.remove()">{% endif %}
-  </div>
-  <div class="jp-details"><div class="jp-name">{{ doc.title | strip_html | escape }}</div>
-  <time datetime="{{ doc.date | date_to_xmlschema }}">{{ doc.date | date: "%Y.%m.%d" }}</time></div>
-</a>
-{% else %}<p class="jp-empty">No posts yet.</p>{% endfor %}
-</div>
+{% assign items = site.posts | where_exp: 'p', 'p.jp_keys contains include.topic' %}
+{% if include.home %}{% assign items = items | slice: 0,5 %}{% endif %}
+<div class="rows">{% for post in items %}{% include row.html %}{% else %}<p>No posts yet.</p>{% endfor %}</div>

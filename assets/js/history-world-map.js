@@ -23,6 +23,7 @@ document.addEventListener("DOMContentLoaded", function () {
   // GeoJSON ISO2(소문자) -> absolute/relative URL
   // ============================
   const COUNTRY_CLICK_OVERRIDES = {
+    au: historyBase + "australia/",
     gu: `${historyBase}guam/` // Guam(ISO2=GU) 클릭하면 포스팅 /history/guam/ 으로
   };
 
@@ -55,14 +56,12 @@ document.addEventListener("DOMContentLoaded", function () {
   );
 
   // 지도 생성 (월드뷰)
-  const map = L.map("history-world-map", { worldCopyJump: true }).setView(
-    [20, 0],
-    2
+  const map = L.map("history-world-map", { preferCanvas: true, maxZoom: 12, minZoom: 1 }).setView(
+    [26, 60],
+    mapContainer.clientWidth < 600 ? 1 : 2
   );
 
-  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-    attribution: "&copy; OpenStreetMap contributors"
-  }).addTo(map);
+
 
   // GeoJSON 로드
   fetch(geojsonUrl)
@@ -90,7 +89,7 @@ document.addEventListener("DOMContentLoaded", function () {
           weight: 1,
           opacity: 1,
           color: hasPost ? "#2b6cb0" : "#9aa5b1",
-          fillOpacity: hasPost ? 0.25 : 0.05
+          fillOpacity: hasPost ? 0.62 : 0.16
         };
       };
 
@@ -152,6 +151,7 @@ document.addEventListener("DOMContentLoaded", function () {
               fillOpacity: 0.9
             })
               .addTo(map)
+              .on("click", () => lyr.fire("click"))
               .bindTooltip(nameEn, { direction: "top", offset: [0, -6] });
           } catch (err) {
             // ignore bounds failure

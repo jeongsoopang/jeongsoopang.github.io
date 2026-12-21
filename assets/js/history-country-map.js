@@ -48,11 +48,12 @@ document.addEventListener("DOMContentLoaded", function () {
   const points = pointsFromCards.length > 0 ? pointsFromCards : pointsFromWindow;
 
   // 지도 생성 (기본: 덴마크 근처)
-  const map = L.map("history-country-map", { worldCopyJump: true }).setView([56.1, 10.2], 6);
+  const map = L.map("history-country-map", { preferCanvas: true, maxZoom: 12, minZoom: 1 }).setView([56.1, 10.2], 6);
 
-  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-    attribution: "&copy; OpenStreetMap contributors"
-  }).addTo(map);
+  // Use the repository's Natural Earth geometry even when the preview is offline.
+  fetch('/assets/geo/world.geojson').then(r=>r.json()).then(data=>{
+    L.geoJSON(data, {interactive:false, style:{color:'#718ba7', weight:1, fillOpacity:0.18}}).addTo(map).bringToBack();
+  });
 
   // 마커 생성
   const markers = []; // { marker, point }
@@ -79,7 +80,7 @@ document.addEventListener("DOMContentLoaded", function () {
     // 카드 hover -> 핀 강조 & 이동 (카드가 있는 경우)
     if (p.card) {
       p.card.addEventListener("mouseenter", () => {
-        map.setView([p.lat, p.lng], Math.max(map.getZoom(), 9), { animate: true });
+        map.setView([p.lat, p.lng], Math.max(map.getZoom(), 6), { animate: true });
         marker.openTooltip();
       });
 
@@ -92,6 +93,6 @@ document.addEventListener("DOMContentLoaded", function () {
   // 핀이 있으면 bounds에 맞춰서 보기 좋게
   if (points.length > 0) {
     const bounds = L.latLngBounds(points.map((p) => [p.lat, p.lng]));
-    map.fitBounds(bounds, { padding: [20, 20] });
+    map.fitBounds(bounds, { maxZoom: 7, padding: [20, 20] });
   }
 });

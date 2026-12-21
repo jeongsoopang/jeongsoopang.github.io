@@ -1,0 +1,20 @@
+{% assign entries = site.posts | where_exp: 'p','p.jp_keys contains "history"' %}
+{% assign total = 0 %}
+{% capture other %}{% endcapture %}
+<div class="gallery">
+{% for post in entries %}
+  {% assign photo = post.gallery_photo | default: post.jp_cover %}
+  {% if post.city == "Guam" %}{% assign photo = '/assets/images/history/guam/10-emerald-valley.jpg' %}{% endif %}
+  {% if post.city == "Canberra" %}{% assign photo = '/assets/images/history/australia/canberra/16-ANU.jpg' %}{% endif %}
+  {% unless photo %}
+    {% capture other %}{{ other }}{% include row.html %}{% endcapture %}
+    {% continue %}
+  {% endunless %}
+  <a href="{{ post.url }}"><div><img src="{{ photo | escape }}" loading="lazy" alt=""></div>
+  <strong>{{ post.city | default: post.title | escape }}</strong><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time></a>
+  {% assign total=total | plus:1 %}
+  {% if include.home and total == 4 %}{% break %}{% endif %}
+{% endfor %}</div>
+{% unless include.home or other == empty %}
+<section class="block"><h2>More entries</h2><div class="rows">{{ other }}</div></section>
+{% endunless %}
