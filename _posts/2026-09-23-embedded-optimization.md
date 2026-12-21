@@ -27,7 +27,7 @@ paper_year: 2025
 If a drone can see a gap between two trees, why can't a neural network simply draw the route through it? The same bend might be comfortable at walking speed and physically impossible a second later at racing speed. Han and colleagues let a network describe where a curve may go and give a numerical solver responsibility for its shape and timing.
 
 <figure>
-  <img src="/assets/images/reading/embedded-optimization/overview.svg" alt="A smooth curve through pale squares arcs around a circular obstacle." style="width:100%;height:auto">
+  <img src="/assets/images/reading/embedded-optimization/overview.svg" alt="A smooth curve through pale discs arcs around a circular obstacle." style="width:100%;height:auto">
   <figcaption>Conceptual slice through predicted 3D regions. The line shows one possible solution.</figcaption>
 </figure>
 
@@ -47,9 +47,9 @@ The authors ask which part of the problem benefits most from learning. Recognizi
 
 The input includes a depth image, which measures distances to surfaces, the aircraft's initial state and its intended destination. The image alone cannot say which opening is useful. A route toward a target on the left may demand hard braking if the drone is already flying to the right.
 
-The technical report describes a library built from tens of thousands of trajectories produced by classical navigation algorithms. Each is sampled at a common number of points and expressed in local aircraft coordinates. Normalizing endpoint distance and direction removes many variations that represent essentially the same shape.
+The published paper describes a library built from about 300,000 trajectories produced by classical navigation algorithms. Each is sampled at a common number of points and expressed in local aircraft coordinates. Normalizing endpoint distance and direction removes many variations that represent essentially the same shape.
 
-A grouping algorithm called k-means repeatedly assigns similar examples to groups and updates each group's representative. About a hundred representative motions remain. These *primitives* give the network useful starting shapes and keep the library small enough to search repeatedly.
+A grouping algorithm called k-means repeatedly assigns similar examples to groups and updates each group's representative. Thirty representative motions remain. These *primitives* give the network useful starting shapes and keep the library small enough to search repeatedly.
 
 <figure>
   <img src="/assets/images/reading/embedded-optimization/library.svg" alt="A fan of possible routes includes highlighted upper and lower representatives." style="width:100%;height:auto">
@@ -58,17 +58,17 @@ A grouping algorithm called k-means repeatedly assigns similar examples to group
 
 ### Predict regions around a candidate
 
-Convolutional layers extract spatial patterns from the depth image. Other layers encode the starting and ending conditions. The network combines them and assigns probabilities to the library entries. A scene with a tree in the middle can support both a left bend and a right bend. Retaining several likely entries allows several optimizations to run in parallel. This is the source of the method's multimodal behaviour.
+Residual convolutional layers extract spatial patterns from ten depth frames, clipped at ten metres. Other layers encode the starting and ending conditions and ten recent estimates of the vehicle’s motion. The network combines them and assigns probabilities to the library entries. A scene with a tree in the middle can support both a left bend and a right bend. Retaining several likely entries allows several optimizations to run in parallel. This is the source of the method's multimodal behaviour.
 
-For each selected primitive the next network stage adjusts the sample locations and predicts how much room surrounds them. The report uses cubes, each described by its centre and side length. A string of these regions tells the optimizer where selected points along the trajectory should lie. A generous region permits a wide bend. A tight region directs the curve through a particular opening.
+For each selected primitive the next network stage adjusts the sample locations and predicts how much room surrounds them. The published network uses spheres, each described by its centre and radius. A string of these regions tells the optimizer where selected points along the trajectory should lie. A generous region permits a wide bend. A tight region directs the curve through a particular opening.
 
 This representation changes the meaning of an error. If a network guesses an intermediate point slightly too far left but the predicted region still includes a good trajectory, the solver can correct the position. If the region itself lies inside a trunk, the solver has no independent reason to reject the false description of free space.
 
 ### Choose space and time together
 
-The technical report uses MINCO, a family of smooth piecewise polynomial trajectories. A polynomial describes each stretch using powers of time. MINCO lets the solver work with intermediate positions and durations and reconstruct the curve coefficients from them. That keeps the number of independent choices manageable.
+The final paper uses time-uniform MINCO, a family of smooth piecewise polynomial trajectories. A polynomial describes each stretch using powers of time. MINCO lets the solver work with intermediate positions and a total duration and reconstruct the curve coefficients from them. That keeps the number of independent choices manageable.
 
-The objective balances a measure of motion effort against time. Constraints express permitted motion and the predicted spatial regions. A numerical optimizer changes the intermediate points and the time assigned to each piece. More time can reduce acceleration in a tight turn. Moving a point within a cube may remove the need to slow down. Optimizing both gives the algorithm access to either remedy.
+The objective balances a measure of motion effort against time. Constraints express permitted motion and the predicted spatial regions. The authors turn violations into smooth penalties. A numerical solver called L-BFGS uses changes in the slope of this objective to adjust intermediate points and total duration. The pieces share that duration equally. More time can reduce acceleration in a tight turn. Moving a point within a sphere may remove the need to slow down. Optimizing both gives the algorithm access to either remedy.
 
 <figure>
   <img src="/assets/images/reading/embedded-optimization/training.svg" alt="The solved path supplies a loss that trains the corridor predictor." style="width:100%;height:auto">
@@ -79,56 +79,56 @@ The objective balances a measure of motion effort against time. Constraints expr
 
 Suppose two predicted corridors both miss the tree. One forces an abrupt reversal. The other lets the drone arc gently around it. Labeling both simply “clear” throws away the lesson supplied by the final motion.
 
-The authors make the optimization **differentiable**. During training they ask how a small change to a predicted cube would change the solved trajectory and, in turn, the training loss. A gradient summarizes those sensitivities. Passing it back through the network encourages future corridors that admit better motion.
+The authors make the optimization **differentiable**. During training they ask how a small change to a predicted sphere would change the solved trajectory and, in turn, the training loss. A gradient summarizes those sensitivities. Passing it back through the network encourages future corridors that admit better motion.
 
-One could store every step of the solver and trace those changes backward. The report instead differentiates the conditions that hold at a solution, called the Karush–Kuhn–Tucker conditions. Think of a bend pressed against the side of a cube. Moving that active boundary may change the bend immediately. Moving a remote boundary may do nothing. Solving a local system of equations estimates this effect without retaining the entire solver history.
+One could store every step of the solver and trace those changes backward. The authors instead differentiate the condition that the slope of the penalized objective vanishes at a local optimum (Eqs. 15–18). Think of a bend close to the side of a sphere. Moving that active boundary may change the bend immediately. Moving a remote boundary may do nothing. Solving a local system of equations estimates this effect without retaining the entire solver history.
 
 Onboard, the network proposes regions, the solver constructs timed trajectories and the aircraft begins following a selected motion. New depth measurements let the system revise the decision. The backward calculation that trained the network stays off the flight computer.
 
 ## 3. Experimental Results
 
-The numerical tables below come from the authors' 2024 technical report, version 4, under the earlier title *Learning to Plan Maneuverable and Agile Flight Trajectory with Optimization Embedded Networks*. The later project page separately documents physical flight.
+### Which planner finishes the task?
 
-### Does the optimization change what the network learns?
+Table I of the 2025 journal paper compares 200 navigation tasks per setting in previously unseen simulation environments. Each task covers about 70 metres. The planners replan at 10 Hz. The column headings give the velocity limits. The corresponding acceleration limits are 3, 6 and 10 m/s².
 
-Table 1 uses more than 10,000 test items. Contact between a guidance region's edge and an obstacle counts as unsafe. The effort metric integrates squared jerk over time. Jerk measures how quickly acceleration changes, so a sudden correction carries a substantial cost.
-
-| Training variant | Safe regions | Mean effort |
-|---|---:|---:|
-| Without embedded optimization | 82.1% | 7.262 |
-| With embedded optimization | 85.2% | 5.285 |
-
-The 3.1 percentage point increase concerns predicted regions. It gives no direct estimate of how often a real aircraft reaches its destination. The reduction in effort also describes the curve, rather than battery consumption.
-
-### Planning on a desktop
+| Planner | 2 m/s | 5 m/s | 8 m/s |
+|---|---:|---:|---:|
+| Fast | 92.5% | 88.0% | 75.0% |
+| EGO | 100% | 91.0% | 78.0% |
+| IPlanner | 93.0% | 90.5% | 71.5% |
+| Proposed | 100% | 97.5% | 93.0% |
 
 <figure>
-  <img src="/assets/images/reading/embedded-optimization/results.svg" alt="Mean processing falls from 24.33 milliseconds to 3.49 milliseconds." style="width:100%;height:auto">
-  <figcaption>Simulation, redrawn from technical report Table 2. Bars show reported means.</figcaption>
+  <img src="/assets/images/reading/embedded-optimization/results.svg" alt="The proposed system reaches 93 percent success against 75, 78 and 71.5 percent." style="width:100%;height:auto">
+  <figcaption>Simulation, redrawn from Table I of the final journal article. The horizontal bars show success rates.</figcaption>
 </figure>
 
-The simulated aircraft repeatedly replanned across a 50 × 50 m environment containing columns and loops with known localization. Table 2 reports more than 4,000 comparisons on an i9-10900K and RTX 3070 Ti.
+At the highest setting IPlanner had a shorter mean flight duration, 9.28 seconds versus 10.13. But its peak acceleration reached 44.3 m/s² against a limit of 10. The proposed method peaked at 8.5 m/s². These are maxima across tasks. The averages of individual flight maxima were 6.8 and 6.5 m/s² respectively. Averaging alone would conceal that extreme command.
 
-| Method | Objective value | Processing latency |
-|---|---:|---:|
-| EGO-Planner | 61.65 ± 11.73 | 24.33 ± 16.58 ms |
-| Embedded optimizer | 59.90 ± 8.71 | 3.49 ± 0.73 ms |
+### Does the policy transfer?
 
-The mean objective values are relatively close compared with their spread. The larger separation is in processing time, where the ratio of the reported means is about seven.
+In Section VI-B the authors evaluated 100 start–goal pairs in each new environment. With the original forest training, success was 90% in a noisy forest and 79% in a cave-like setting. Retraining in the new environments raised those numbers to 98% and 90%. This comparison isolates a practical cost of changing scenery.
 
-### Forest demonstrations
+### Forest flights
 
-The project page shows onboard flights through trees and a blurred-camera example. The listed hardware test limits are 5 m/s and 6 m/s². These are settings for the demonstrations. They cannot establish the mean achieved speed or the success rate across all attempts.
+The team conducted ten physical flights with a RealSense D430 and a Jetson Orin NX. Table II describes the particular flight in Figure 5. The goal was more than 50 metres away.
+
+| Measured quantity | Mean | Maximum | Limit |
+|---|---:|---:|---:|
+| Speed | 3.7 m/s | 5.0 m/s | 5 m/s |
+| Acceleration | 1.6 m/s² | 5.6 m/s² | 6 m/s² |
+
+The peak speed reached the configured ceiling. These measurements describe one illustrated case and provide no aggregate success percentage for the ten flights.
 
 ## 4. Limitations
 
 ### Limitations Reported by the Authors
 
-The report discusses the memory cost and potential instability of differentiating through many solver iterations. Its alternative assumes a suitable optimized solution. The report also identifies high-speed testing and wider comparison as further work. The later forest demonstrations extend that initial evidence.
+The authors acknowledge reduced performance on unfamiliar obstacle shapes. They also describe missing depth pixels caused by a dirty or blurred lens. Filling holes in the depth image improved stability in their demonstration (Fig. 6), but reconstructing missing values depends on surrounding measurements.
 
 ### Additional Technical Considerations
 
-Constraints at sampled positions deserve scrutiny between samples. A continuous curve can pass through two acceptable boxes yet graze an intervening branch. The predicted corridor and the motion model each need their own validation. A faster solver cannot repair missing visual evidence.
+Constraints at sampled positions deserve scrutiny between samples. A continuous curve can pass through two acceptable spheres yet graze an intervening branch. The predicted corridor and the motion model each need their own validation. A faster solver cannot repair missing visual evidence.
 
 ### Implications for Future Research
 
