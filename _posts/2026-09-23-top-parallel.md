@@ -1,14 +1,14 @@
 ---
 layout: single
 title: 'TOP: Trajectory Optimization via Parallel Optimization Towards Constant Time Complexity'
-lang: ko
+lang: en
 date: 2026-09-23 15:35:00 +0900
 permalink: /drone-papers/top-parallel/
 categories:
 - drone-papers
 header:
-  teaser: /assets/images/reading/top-parallel.png
-excerpt: 여러 구간을 동시에 계산하되, 서로 맞닿는 끝점에서 같은 상태를 갖도록 반복해서 조정한다.
+  teaser: /assets/images/reading/top-parallel/overview.svg
+excerpt: "A long flight can be optimized in parallel if neighbouring sections agree on how the drone enters and leaves each one."
 author_profile: true
 sidebar:
   nav: sidebar
@@ -20,35 +20,113 @@ tags:
 paper_year: 2026
 ---
 
-**Jiajun Yu 외** · IEEE Robotics and Automation Letters · 2025년 12월호
+**Jiajun Yu, Nanhe Chen, Guodong Liu, Chao Xu, Fei Gao and Yanjun Cao**  
+*IEEE Robotics and Automation Letters 10(12), 2025*  
+[DOI 10.1109/LRA.2025.3626237](https://doi.org/10.1109/LRA.2025.3626237) · [Full text](https://arxiv.org/pdf/2507.10290)
 
-## 긴 궤적을 여러 조각으로 풀면 경계는 어떻게 이어질까?
+Suppose a drone must draw a continuous picture in the sky. Hundreds of small curves describe the artwork, and a single kink can demand a violent correction. Could many processors design separate curves at the same time and still produce one smooth flight? TOP makes the joins between curves into explicit decisions that neighbouring computations must agree on.
 
-여러 구간을 동시에 계산하되, 서로 맞닿는 끝점에서 같은 상태를 갖도록 반복해서 조정한다.
+<figure>
+  <img src="/assets/images/reading/top-parallel/overview.svg" alt="Three differently coloured curve segments meet at shared boundary points." style="width:100%;height:auto">
+  <figcaption>Conceptual decomposition. The dots mark interfaces that must agree.</figcaption>
+</figure>
 
-![구간별 계산은 동시에 진행하고 두 경계의 상태를 맞춘다. 주황색 점선은 두 구간이 공유하는 경계다.](/assets/images/reading/top-parallel.png)
+## 1. Problem
 
-*개념도 · 구간별 계산은 동시에 진행하고 두 경계의 상태를 맞춘다. 주황색 점선은 두 구간이 공유하는 경계다.*
+Imagine a team laying railway tracks from opposite ends of a bridge. Meeting at the same point is necessary. If one crew arrives pointing north and the other lays the continuation east, the train still cannot cross. A drone faces a more demanding version of the same problem because its speed and acceleration also have to make sense at the join.
 
-세 사람이 한 구간씩 경로를 그렸다고 하자. 앞사람은 빠르게 도착하도록 그렸는데 다음 사람은 정지 상태에서 출발하도록 그리면, 위치가 같아도 실제로는 이어지지 않는다.
+Trajectory optimization starts with an approximate route and chooses a timed motion that minimizes a cost while satisfying constraints. A common representation joins many short polynomial curves. Each coordinate is a weighted sum of powers of time. The weights determine how the aircraft moves within one piece.
 
-## 어떻게 풀었나
+One large optimization can enforce all the connections simultaneously. Efficient methods already exploit the fact that a piece interacts most strongly with its immediate neighbours. Even a calculation whose work grows linearly with the number of pieces, however, takes on substantially more work when a path grows from ten pieces to a thousand.
 
-**구간별로 나눈다.** 각 구간이 자기 비용과 제약을 계산한다. 조건이 맞으면 닫힌 형태의 해를 사용하고 더 일반적인 제약에는 수치 해법을 쓴다.
+Splitting the problem naively introduces another difficulty. A processor cannot choose the best exit velocity for its piece in isolation because that velocity sets the next piece's starting conditions. TOP addresses that dependency through repeated negotiation at the boundaries.
 
-**경계에서 합의한다.** Consensus ADMM은 이웃 구간이 공유해야 할 경계 상태를 갱신하고 차이가 줄어들도록 구간 문제를 다시 푼다. 독립적인 계산은 병렬로 처리한다.
+## 2. Proposed Method
 
-## 실험에서 확인한 것
+### Give every piece a local problem
 
-저자들은 100개 구간을 사용하는 대규모 사례에서 비교 방식 대비 10배가 넘는 속도 향상을 보고했다.
+The formulation starts with a specified duration for each piece, endpoint conditions and local constraints. In the quadrotor experiments the authors optimize position while keeping yaw, the heading rotation, fixed. The decision variables describe the polynomial coefficients of each piece.
 
-**해석할 때 주의할 점**  
-O(1)은 병렬 자원이 충분할 때 구간 수에 대한 한 번의 반복 비용이다. 전체 수렴 시간, 메모리 사용량, 고정 GPU에서의 실행 시간이 모두 일정하다는 뜻은 아니다.
+A useful cost measures the accumulated square of a chosen derivative of position. Velocity is the first derivative, acceleration the second and jerk the third. Penalizing the square makes a sudden large change more expensive than several small ones. The integral over time adds the cost throughout the piece.
 
-## 내 연구에 적용한다면
+The cost of the complete curve is a sum. If the conditions at the ends were known, each processor could work on its own term. TOP therefore gives adjacent pieces local descriptions of their shared boundary and introduces a common target for those descriptions.
 
-구간 수를 늘리면서 반복당 시간과 수렴까지 필요한 반복 수를 따로 그려 보면 실제 병목이 보인다.
+<figure>
+  <img src="/assets/images/reading/top-parallel/join.svg" alt="The end of one polynomial misses the beginning of the next." style="width:100%;height:auto">
+  <figcaption>Illustrative mismatch before consensus. Matching position alone would still allow a kink.</figcaption>
+</figure>
 
----
+### Reach agreement through consensus ADMM
 
-[논문 원문](https://doi.org/10.1109/LRA.2025.3626237) · [arXiv 공개본](https://arxiv.org/abs/2507.10290)
+The alternating direction method of multipliers (ADMM) breaks a coupled optimization into simpler updates. In its consensus form the local solutions must eventually agree on shared quantities. Here those quantities include position and the derivatives required for smooth joining.
+
+Imagine the left piece proposing a crossing speed of 3 m/s and the right piece asking for 1 m/s. With equal weights and no previous correction, 2 m/s would be a natural first compromise. This is an illustrative negotiation. Each piece must still account for its own constraints, so the first compromise need not solve the problem.
+
+**Update the pieces.** Each processor minimizes its local motion cost plus a charge for disagreeing with the current boundary target. It also receives a correction from previous rounds. All processors can use the preceding round's data at once.
+
+**Update the joins.** Combine the neighbouring proposals and their corrections to form new shared values. A join depends on the two sides that touch it. Separate joins can therefore be processed concurrently.
+
+**Remember disagreement.** The multiplier update accumulates the remaining discrepancy. A piece that repeatedly chooses a locally attractive but incompatible exit gets a growing incentive to change. The algorithm repeats until two tests are satisfied. The primal residual measures remaining disagreement. The dual residual reflects how much the shared solution is still changing.
+
+<figure>
+  <img src="/assets/images/reading/top-parallel/consensus.svg" alt="Local curves update shared joins, then disagreement feeds into the next round." style="width:100%;height:auto">
+  <figcaption>Conceptual update order. Different pieces within a stage run in parallel.</figcaption>
+</figure>
+
+A penalty weight controls how strongly disagreement affects each local calculation. If that weight is too low, pieces may remain inconsistent. If too high, pieces can agree early on a poor target and move it painfully slowly. TOP adjusts the weight using the relative sizes of the two residuals.
+
+### What happens inside each processor?
+
+For suitable linear and convex quadratic inequalities, auxiliary variables and projections allow closed-form updates. A projection finds the nearest allowed value to a proposed one. Clipping an excessive scalar speed to a limit is a simple example. With a fixed number of coefficients, the same small calculation can be repeated across many pieces.
+
+More general convex inequalities can require numerical optimization. The authors use L-BFGS, which estimates how the objective bends from recent changes in slope. It takes repeated local steps. Even a smaller number of consensus rounds can then take longer if each round involves substantial local work.
+
+### What can be constant?
+
+Consider doubling a route from 100 pieces to 200. If there are enough workers for every local problem and every join, and their sizes stay fixed, the parallel depth of one ideal update can remain roughly constant. The total amount of work still increases. A graphics processor can run many similar calculations simultaneously but has a finite number of execution units and finite memory bandwidth.
+
+The complete solve also depends on the number of rounds needed for convergence. A change near the start may influence distant pieces through successive joins. This is why the phrase “towards constant time” needs both a hardware assumption and a distinction between one iteration and an entire solve.
+
+## 3. Experimental Results
+
+### CPU benchmark
+
+The authors implemented the comparison in C++ on an AMD Threadripper Pro 5995WX. Table I reports average optimization times below, rounded to two decimals. The sequential and parallel versions use the same TOP formulation.
+
+| Pieces | Parallel TOP | Sequential TOP | GCOPTER |
+|---|---:|---:|---:|
+| 30–39 | 78.29 ms | 235.10 ms | 557.30 ms |
+| 40–49 | 88.98 ms | 315.62 ms | 745.70 ms |
+| 50–59 | 108.86 ms | 485.66 ms | 877.00 ms |
+| 60–69 | 118.40 ms | 564.63 ms | 1288.80 ms |
+
+<figure>
+  <img src="/assets/images/reading/top-parallel/results.svg" alt="Parallel TOP takes 118.4 milliseconds compared with 564.63 sequentially and 1288.8 for GCOPTER." style="width:100%;height:auto">
+  <figcaption>Mean solve times redrawn from Table I. The GPU experiment uses another workload.</figcaption>
+</figure>
+
+In the last group the ratio is about 4.8 against sequential TOP and 10.9 against GCOPTER. Only the first comparison isolates parallel execution within the same algorithm. Both TOP variants reported mean objective cost 64.3979 in that group. Runtime still grew across the CPU rows.
+
+### What makes a round expensive?
+
+Table II reports 416 iterations with adaptive weighting versus 607 with a fixed weight of one and 23,778 with a fixed weight of 100. In Table III the closed-form variant averaged 230.9 rounds and 88.63 ms. The numerical version needed only 157.2 rounds but took 1169.77 ms. Counting rounds alone would reverse the performance ranking.
+
+### GPU and flight tests
+
+The separate Python experiment on an RTX 4060 Laptop GPU found relatively flat runtime across the tested segment counts (Fig. 5). The authors also measured similarity to a reference curve because speed alone cannot establish geometric fidelity.
+
+In the forest demonstration an offline point cloud supplied the map and RRT* supplied the route. Figure 6 shows a collision-free traversal with a planned maximum of 5 m/s and tracking errors around 15 cm. A separate aerial drawing used 1,000 segments over 538.14 m and took 0.037 seconds to compute (Section IV-B). That time describes trajectory generation.
+
+## 4. Limitations
+
+### Limitations Reported by the Authors
+
+The paper discusses limited CPU parallelism and finite gaps at joins when optimization terminates. In the flight test the gaps were smaller than spacing between sampled states. The authors also identify adaptive splitting and merging as future work.
+
+### Additional Technical Considerations
+
+Small position mismatches deserve separate checks from mismatched acceleration or thrust. A payload sensitive to vibration could reveal a defect invisible in a plot of the path. Constraints coupling distant pieces could also complicate the local update structure.
+
+### Implications for Future Research
+
+A replanner could divide a route more finely near difficult corners and merge open stretches. Measuring worst-case update time, residuals and actual tracking at a fixed processor budget would test whether that flexibility improves flight under a deadline.

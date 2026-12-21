@@ -1,14 +1,14 @@
 ---
 layout: single
 title: 'Unlocking Aerobatic Potential of Quadcopters: Autonomous Freestyle Flight Generation and Execution'
-lang: ko
+lang: en
 date: 2026-09-16 15:26:00 +0900
 permalink: /drone-papers/freestyle/
 categories:
 - drone-papers
 header:
-  teaser: /assets/images/reading/freestyle.png
-excerpt: 곡예 비행은 지나갈 위치뿐 아니라 어느 구간에서 어떤 자세 변화를 만들지도 지정해야 한다.
+  teaser: /assets/images/reading/freestyle/overview.svg
+excerpt: "How do you ask a quadcopter to fly upside down at just the right part of a loop? The planner needs a description of the manoeuvre as well as a route."
 author_profile: true
 sidebar:
   nav: sidebar
@@ -20,35 +20,109 @@ tags:
 paper_year: 2025
 ---
 
-**Mingyang Wang 외** · Science Robotics · 2025
+**Mingyang Wang, Qianhao Wang, Ze Wang, Yuman Gao, Jingping Wang, Can Cui, Yuan Li, Ziming Ding, Kaiwei Wang, Chao Xu and Fei Gao**  
+*Science Robotics 10(101), eadp9905, 2025*  
+[DOI 10.1126/scirobotics.adp9905](https://doi.org/10.1126/scirobotics.adp9905) · [Author code](https://github.com/ZJU-FAST-Lab/Aerobatic-Planner)
 
-## 같은 길을 날아도 플립과 평범한 비행이 갈리는 이유
+An aircraft can arrive at the right place at the right time and still miss the point of a freestyle manoeuvre. The pilot may want the vehicle inverted above a gate, upright on exit and ready for another loop. Wang and colleagues investigate how to express those intentions precisely enough for a computer to turn them into an executable flight.
 
-곡예 비행은 지나갈 위치뿐 아니라 어느 구간에서 어떤 자세 변화를 만들지도 지정해야 한다.
+<figure>
+  <img src="/assets/images/reading/freestyle/overview.svg" alt="An aircraft passes a gate, pitches upward and is inverted near the top of a loop." style="width:100%;height:auto">
+  <figcaption>Conceptual side view of a power loop. Coloured rotor marks show body orientation.</figcaption>
+</figure>
 
-![같은 위치 경로에 서로 다른 회전 지시를 준 예. 아래 줄의 기체는 진행하며 한 바퀴 회전한다.](/assets/images/reading/freestyle.png)
+## 1. Problem
 
-*개념도 · 같은 위치 경로에 서로 다른 회전 지시를 준 예. 아래 줄의 기체는 진행하며 한 바퀴 회전한다.*
+Imagine drawing a loop around a horizontal beam. Your pencil describes the route, but it says nothing about which side of the drone faces the ground at the top. Two flights can follow similar lines and look dramatically different.
 
-같은 두 기둥 사이를 통과하는 두 드론을 생각해 보자. 하나는 수평을 유지하고 다른 하나는 한 바퀴 돈다. 위에서 본 이동 경로만 저장하면 두 동작을 구별하기 어렵다.
+A quadcopter has four rotors that push in a direction fixed to the body. Its **attitude** describes how that body is oriented. Flying upside down reverses the direction in which ordinary positive thrust acts relative to gravity. The pilot must arrange the approach speed, the rotation and the recovery together. A drone cannot simply pause upside down at a waypoint and wait for the next instruction.
 
-## 어떻게 풀었나
+One way to automate a trick is to design a specific sequence of commands for a particular flip. Connecting that move to another manoeuvre in a crowded setting is harder. The speed and orientation at the end of the first trick must be suitable for entering the next. A general route planner can avoid obstacles but has no reason to preserve the defining rotation of a trick.
 
-**동작의 의도를 표현한다.** 구조물의 어느 쪽을 어떤 순서로 지나는지와 기체의 자세를 어떻게 바꾸는지 분리해 기록한다. 이 단위를 이어 복잡한 동작을 표현한다.
+The challenge is to let a person specify the features that matter artistically while leaving room for the computer to find a physically realistic way to perform them.
 
-**공간과 시간을 함께 푼다.** 충돌과 동역학 제약을 만족하도록 궤적과 시간을 조절한다. 특정 자세 부근에서 작은 변화가 큰 요 회전으로 이어질 수 있어 이를 보정한다.
+## 2. Proposed Method
 
-## 실험에서 확인한 것
+### Describe a trick with a few intentions
 
-저자들은 공간·시간 공동 최적화와 요 보정을 각각 제거하는 비교 실험을 진행하고, 시뮬레이션과 실제 기체에서 동작의 실행 가능성을 검증했다.
+The operator works with a previously scanned environment. The map supplies obstacles and landmarks for planning and helps the vehicle estimate its location during flight. A visual interface lets the operator place intentions and preview the resulting motion.
 
-**해석할 때 주의할 점**  
-이 기획 방식은 원하는 동작과 주변 구조를 표현할 수 있어야 한다. 처음 보는 장애물 사이에서 목표만 주어진 자율 항법과는 평가 조건이 다르다.
+The first kind of intention gives a position. An ordered series describes the **topology** of the flight, meaning distinctions such as going through a gate, passing above it and returning on a particular side. Many curves can follow that same sequence.
 
-## 내 연구에 적용한다면
+The other two kinds add attitude information. One lets the optimizer choose where the desired orientation is achieved. The more restrictive version asks for that orientation near a nominated location. This distinction matters when a pilot cares about being inverted during the loop but has no strong preference about the precise centimetre at which it happens.
 
-위치 오차가 작아도 의도한 회전이 빠졌을 수 있다. 자세 오차, 각속도, 회전 방향과 통과 시점을 함께 확인하자.
+<figure>
+  <img src="/assets/images/reading/freestyle/intentions.svg" alt="A point sets location, an inclined aircraft indicates attitude, and a shaded region couples the two." style="width:100%;height:auto">
+  <figcaption>Conceptual examples of the three intention types in Fig. 5.</figcaption>
+</figure>
 
----
+Consider a power loop around a gate. Mark the passage through the opening and the return above it. Specify an inverted attitude near the top. Leave room to shift the onset of rotation. The optimizer can now use a more generous approach if the drone needs time to pitch over, while keeping the recognizable sequence intact.
 
-[논문 원문](https://doi.org/10.1126/scirobotics.adp9905)
+### Move the curve and the clock together
+
+The mapped free space provides a corridor for motion. The aircraft's position is described by a series of polynomial pieces, smooth curves whose coefficients determine position over time. The MINCO representation calculates those coefficients from intermediate waypoints, segment durations and endpoint conditions. This lets the solver concentrate on a smaller collection of meaningful choices.
+
+The authors also optimize the instants at which the requested attitudes should occur. Moving an intention earlier changes how much time remains to recover. Moving its position changes the curvature and acceleration needed to reach it. Fixing either too early can force the other part of the solution to work unnecessarily hard.
+
+The objective balances control effort, duration, agreement with intentions, the intended corridor and physical feasibility. Some requirements are built into the choice of variables. Others become penalties that grow with violations. A numerical optimizer called L-BFGS uses the local slope and a short memory of previous steps to improve the solution. A successful numerical solve still needs checks against physical limits.
+
+### Recover the orientation from motion
+
+**Differential flatness** is a property that allows the planner to reconstruct a vehicle's state and commands from a small collection of output curves and their rates of change. To see why that helps, imagine computing the acceleration along the loop. Gravity already supplies part of it. The remaining acceleration tells us how much thrust is needed and which way it must point.
+
+That direction fixes the drone's thrust axis. One rotational freedom remains around that axis. A heading choice completes the picture. Changes in the resulting attitude determine how rapidly the aircraft must turn. A smooth drawing can therefore be rejected if it requires impossible angular speed.
+
+<figure>
+  <img src="/assets/images/reading/freestyle/thrust.svg" alt="Gravity always points downward while positive thrust rotates with the vehicle." style="width:100%;height:auto">
+  <figcaption>Conceptual force directions. Arrow lengths are schematic.</figcaption>
+</figure>
+
+### Why a smooth angle can produce a sudden spin
+
+Near ordinary level flight, the extra angle in the paper's flatness calculation behaves much like familiar yaw, the direction the nose faces on a horizontal compass. At extreme tilts the two can differ sharply. A tiny change in the inputs can produce a huge change in reconstructed heading. At a mathematical *singularity* the chosen conversion may even be undefined.
+
+The authors introduce yaw compensation mapping (YCM). They specify a physical heading direction first and calculate the internal angle required by the flatness conversion. In the demonstrations the desired direction comes from trajectory velocity. The internal angle is allowed to change rapidly when that is what keeps the physical heading smooth.
+
+The flight controller then compares measured position and velocity with the plan and adjusts the requested attitude. That distinction helps diagnose a difficult loop. A deviation from the original attitude can reflect a deliberate position correction or an imperfect response to that correction.
+
+## 3. Experimental Results
+
+### Did the aircraft follow the manoeuvre?
+
+In the large-scale demonstration (Fig. 3D), planning limited thrust per unit mass to 1.5 times gravitational acceleration and angular velocity to 4 radians per second. During the highlighted manoeuvres at 2–4, 8–10 and 16–18 seconds, position error stayed within 15 cm and attitude error within 12°. Figure 4 separately shows a confined sequence repeated eight times, with tracking evaluated at intention points.
+
+### Linking six power loops
+
+Figure 6 compares a human pilot with the autonomous system. Ten successful single-loop examples illustrate the shape of the motion. The more demanding test required six successive loops through parallel gates.
+
+| Six-loop sequence | Successful attempts | Attempts | Fraction |
+|---|---:|---:|---:|
+| Human pilot | 3 | 24 | 12.5% |
+| Autonomous system | 5 | 5 | 100% |
+
+<figure>
+  <img src="/assets/images/reading/freestyle/results.svg" alt="The pilot completed three of twenty-four attempts and the system five of five." style="width:100%;height:auto">
+  <figcaption>Physical trials, calculated from Fig. 6C and its accompanying discussion. Attempt counts differ.</figcaption>
+</figure>
+
+The paper's success definition includes dangerous attempts when the pilot recovered and continued. The human percentage above is calculated from the counts. The small and unequal samples support a comparison of this particular sequence. Five completions give limited evidence about reliability across pilots, courses or vehicles.
+
+### What did the two design changes contribute?
+
+Figure 7A examines the computed command without compensation. Holding the internal angle at zero produced an unwanted 360° heading change within 80 ms and a peak calculated angular speed near 200 rad/s. This was an infeasible command in the analysis. YCM allowed the internal angle to change through a full turn while avoiding the extra physical spin.
+
+Figure 7B compares three optimization strategies over three manoeuvres with ten generated variations per condition. Fixing positions increased effort. Fixing the timing could distort the shape despite low effort. Joint optimization gave the best combined effort and time cost while preserving the intentions.
+
+## 4. Limitations
+
+### Limitations Reported by the Authors
+
+The demonstrations rely on known maps, prescribed intentions and a heading aligned with motion. The authors discuss extending the heading choice and improving aerodynamic modelling. YCM addresses sensitivity near a singularity. The underlying mathematical singularities still require explicit handling.
+
+### Additional Technical Considerations
+
+A mapped gate can shift after scanning. An error near the top of a loop may also have consequences several seconds later because the recovery determines the next entry. Evaluating each intention independently could miss that dependence.
+
+### Implications for Future Research
+
+A perception-aware extension could estimate whether the next gate will remain observable during inversion. A replanner might then adjust the recovery timing while preserving the requested topology, or abandon the next trick if its entrance can no longer be verified.
