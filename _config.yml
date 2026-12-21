@@ -3,6 +3,7 @@
 # -------------------------------------------------------------------
 lang: en
 locale: en-US
+timezone: Asia/Shanghai
 title: "Jeongsoo Pang"
 description: "Robotics, engineering projects, language learning apps and reading notes by Jeongsoo Pang."
 url: "https://jeongsoopang.github.io"
