@@ -2,7 +2,7 @@
 layout: single
 title: Flying in Highly Dynamic Environments With End-to-End Learning Approach
 lang: ko
-date: 2026-12-21 00:12:00 +0800
+date: 2026-10-09 14:44:00 +0900
 permalink: /drone-papers/temporal-lidar/
 categories:
 - drone-papers

@@ -2,7 +2,7 @@
 layout: single
 title: 'Agile in the Face of Delay: Asynchronous End-to-End Learning for Real-World Aerial Navigation'
 lang: ko
-date: 2026-12-21 00:14:00 +0800
+date: 2026-10-09 18:10:00 +0900
 permalink: /drone-papers/async-delay/
 categories:
 - drone-papers

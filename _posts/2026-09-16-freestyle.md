@@ -2,7 +2,7 @@
 layout: single
 title: 'Unlocking Aerobatic Potential of Quadcopters: Autonomous Freestyle Flight Generation and Execution'
 lang: ko
-date: 2026-12-21 00:07:00 +0800
+date: 2026-09-16 15:26:00 +0900
 permalink: /drone-papers/freestyle/
 categories:
 - drone-papers

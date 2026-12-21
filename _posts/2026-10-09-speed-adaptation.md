@@ -2,7 +2,7 @@
 layout: single
 title: Learning Speed Adaptation for Flight in Clutter
 lang: ko
-date: 2026-12-21 00:04:00 +0800
+date: 2026-10-09 15:46:00 +0900
 permalink: /drone-papers/speed-adaptation/
 categories:
 - drone-papers

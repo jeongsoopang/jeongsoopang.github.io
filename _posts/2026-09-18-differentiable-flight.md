@@ -2,7 +2,7 @@
 layout: single
 title: Learning Vision-Based Agile Flight via Differentiable Physics
 lang: ko
-date: 2026-12-21 00:08:00 +0800
+date: 2026-09-18 18:38:00 +0900
 permalink: /drone-papers/differentiable-flight/
 categories:
 - drone-papers

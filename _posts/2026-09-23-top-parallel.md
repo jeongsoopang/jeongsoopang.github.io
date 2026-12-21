@@ -2,7 +2,7 @@
 layout: single
 title: 'TOP: Trajectory Optimization via Parallel Optimization Towards Constant Time Complexity'
 lang: ko
-date: 2026-12-21 00:13:00 +0800
+date: 2026-09-23 15:35:00 +0900
 permalink: /drone-papers/top-parallel/
 categories:
 - drone-papers

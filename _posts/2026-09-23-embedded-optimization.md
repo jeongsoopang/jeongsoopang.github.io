@@ -2,7 +2,7 @@
 layout: single
 title: Dynamically Feasible Trajectory Generation With Optimization-Embedded Networks for Autonomous Flight
 lang: ko
-date: 2026-12-21 00:09:00 +0800
+date: 2026-09-23 11:37:00 +0900
 permalink: /drone-papers/embedded-optimization/
 categories:
 - drone-papers

@@ -2,7 +2,7 @@
 layout: single
 title: Bootstrapping Reinforcement Learning with Imitation for Vision-Based Agile Flight
 lang: ko
-date: 2026-12-21 00:05:00 +0800
+date: 2026-10-08 17:48:00 +0900
 permalink: /drone-papers/bootstrap-rl/
 categories:
 - drone-papers

@@ -2,7 +2,7 @@
 layout: single
 title: Low-Latency Mapless ESDF Queries for MAV Reactive Collision Avoidance
 lang: en
-date: 2026-12-21 00:15:00 +0800
+date: 2026-10-14 17:47:00 +0900
 permalink: /drone-papers/mapless-esdf/
 categories:
 - drone-papers

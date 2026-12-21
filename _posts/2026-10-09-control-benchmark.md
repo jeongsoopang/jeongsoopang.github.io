@@ -2,7 +2,7 @@
 layout: single
 title: A Benchmark Comparison of Learned Control Policies for Agile Quadrotor Flight
 lang: ko
-date: 2026-12-21 00:03:00 +0800
+date: 2026-10-09 16:44:00 +0900
 permalink: /drone-papers/control-benchmark/
 categories:
 - drone-papers
