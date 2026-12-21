@@ -1,54 +1,109 @@
 main:
-  - title: "About"
-    url: /about/
-  - title: "History"
-    url: /history/
-  - title: "Category"
-    url: /categories/
-  - title: "Tag"
-    url: /tags/
-
-
+- title: About
+  url: /about/
+- title: History
+  url: /history/
+- title: Category
+  url: /categories/
+- title: Tag
+  url: /tags/
 history:
-  - title: "History"
-    children:
-      - title: "Overview"
-        url: /history/
-      - title: "Guam"
-        url: /history/guam/
-      - title: "Denmark"
-        url: /history/dk/
-      - title: "United Kingdom"
-        url: /history/uk/
-      - title: "Finland"
-        url: /history/fi/
-      - title: "Germany"
-        url: /history/de/
-      - title: "Japan"
-        url: /history/jp/
-      - title: Australia
-        url: /history/australia
-
+- title: History
+  children:
+  - title: Overview
+    url: /history/
+  - title: Guam
+    url: /history/guam/
+  - title: Denmark
+    url: /history/dk/
+  - title: United Kingdom
+    url: /history/uk/
+  - title: Finland
+    url: /history/fi/
+  - title: Germany
+    url: /history/de/
+  - title: Japan
+    url: /history/jp/
+  - title: Australia
+    url: /history/australia
 sidebar:
-  - title: "DEVELOPMENT"
-    children:
-      - title: "Projects"
-        url: /categories/#projects
-      - title: "Paper Reviews"
-        url: /categories/#paper-reviews
-      - title: "OS"
-        url: /categories/#os
-      - title: "Bayesian"
-        url: /categories/#bayesian
-  - title: "LIFE"
-    children:
-      - title: "Cafe"
-        url: /categories/#cafe
-      - title: "Restaurant"
-        url: /categories/#restaurant
-  - title: "NOTES"
-    children:
-      - title: "AI"
-        url: /categories/#ai
-      - title: "Drone"
-        url: /categories/#drone
+- title: Development
+  children:
+  - title: Resume
+    url: /resume/
+  - title: Projects
+    key: projects
+    url: /browse/projects/
+  - title: iOS/Android
+    key: ios-android
+    url: /browse/ios-android/
+- title: Life
+  children:
+  - title: Cafe
+    key: cafe
+    url: /browse/cafe/
+  - title: Restaurant
+    key: restaurant
+    url: /browse/restaurant/
+- title: Notes
+  children:
+  - title: AI
+    key: ai
+    url: /browse/ai/
+  - title: Drone
+    key: drone
+    url: /browse/drone/
+  - title: OS
+    key: os
+    url: /browse/os/
+  - title: Bayesian
+    key: bayesian
+    url: /browse/bayesian/
+  - title: Drone-Papers
+    key: drone-papers
+    url: /browse/drone-papers/
+    years:
+    - title: Drone-Papers · 2026 Papers
+      key: drone-papers-2026
+      url: /browse/drone-papers-2026/
+      year: 2026
+    - title: Drone-Papers · 2025 Papers
+      key: drone-papers-2025
+      url: /browse/drone-papers-2025/
+      year: 2025
+    - title: Drone-Papers · 2024 Papers
+      key: drone-papers-2024
+      url: /browse/drone-papers-2024/
+      year: 2024
+    - title: Drone-Papers · 2023 Papers
+      key: drone-papers-2023
+      url: /browse/drone-papers-2023/
+      year: 2023
+    - title: Drone-Papers · 2022 Papers
+      key: drone-papers-2022
+      url: /browse/drone-papers-2022/
+      year: 2022
+  - title: World-Model Papers
+    key: world-model-papers
+    url: /browse/world-model-papers/
+    years:
+    - title: World-Model Papers · 2026 Papers
+      key: world-model-papers-2026
+      url: /browse/world-model-papers-2026/
+      year: 2026
+    - title: World-Model Papers · 2025 Papers
+      key: world-model-papers-2025
+      url: /browse/world-model-papers-2025/
+      year: 2025
+    - title: World-Model Papers · 2024 Papers
+      key: world-model-papers-2024
+      url: /browse/world-model-papers-2024/
+      year: 2024
+    - title: World-Model Papers · 2023 Papers
+      key: world-model-papers-2023
+      url: /browse/world-model-papers-2023/
+      year: 2023
+    - title: World-Model Papers · 2022 Papers
+      key: world-model-papers-2022
+      url: /browse/world-model-papers-2022/
+      year: 2022

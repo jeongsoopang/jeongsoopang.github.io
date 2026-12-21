@@ -2,118 +2,29 @@
 title: ""
 layout: single
 permalink: /
-classes:
-  - wide
-  - home-page
+classes: [wide, jp-home]
 author_profile: true
-sidebar:
-  nav: "sidebar"
+sidebar: {nav: sidebar}
 ---
-
-{% comment %}
-  Home sections:
-  0) History (pinned 4) - June Copenhagen / Porvoo / Helsinki / Lapland (grid cards)
-  1) Recent Posts: latest 3
-  2) Notes: latest 1 (category: notes)
-  3) Life: latest 2 (category: life)
-  - Uses Minimal Mistakes include: archive-single.html
-{% endcomment %}
-
-<div class="home-compact">
-
-  {% comment %}
-    History (Pinned 4 posts) — fixed order left->right
-  {% endcomment %}
-
-  {% assign pinned_urls = "/history/june-copenhagen/|/history/porvoo/|/history/helsinki/|/history/lapland/" | split: "|" %}
-
-  {% assign pinned_posts = "" | split: "" %}
-  {% for u in pinned_urls %}
-    {% assign found = site.posts | where: "url", u | first %}
-    {% if found %}
-      {% assign pinned_posts = pinned_posts | push: found %}
-    {% endif %}
-  {% endfor %}
-
-  <h2 style="margin-top: 0;">History</h2>
-
-  {% if pinned_posts.size > 0 %}
-    <div class="entries-grid">
-      {% for post in pinned_posts %}
-        {% include archive-single.html type="grid" post=post %}
-      {% endfor %}
-    </div>
-
-    <p style="margin: 0.4rem 0 0;">
-      <a href="{{ '/history/' | relative_url }}">→ View all History</a>
-    </p>
-  {% else %}
-    <p style="color: rgba(0,0,0,0.6);">
-      Pinned history posts not found. Check each post URL/permalink and update pinned_urls.
-    </p>
-  {% endif %}
-
-  <hr style="margin: 2rem 0;">
-
-  {% assign recent_posts = site.posts | slice: 0, 3 %}
-
-  <h2 style="margin-top: 0;">Recent Posts</h2>
-  <div class="entries-list">
-    {% for post in recent_posts %}
-      {% include archive-single.html type="list" %}
-    {% endfor %}
-  </div>
-
-  <hr style="margin: 2rem 0;">
-
-  {% comment %}
-    Notes (latest 1)
-  {% endcomment %}
-
-  {% assign notes_posts = "" | split: "" %}
-  {% for p in site.posts %}
-    {% assign cats = p.categories | join: " " | downcase %}
-    {% if cats contains "notes" %}
-      {% assign notes_posts = notes_posts | push: p %}
-    {% endif %}
-  {% endfor %}
-  {% assign notes_latest = notes_posts | slice: 0, 1 %}
-
-  <h2>Notes</h2>
-  <div class="entries-list">
-    {% if notes_latest.size > 0 %}
-      {% for post in notes_latest %}
-        {% include archive-single.html type="list" %}
-      {% endfor %}
-    {% else %}
-      <p style="color: rgba(0,0,0,0.6);">No notes yet.</p>
-    {% endif %}
-  </div>
-
-  <hr style="margin: 2rem 0;">
-
-  {% comment %}
-    Life (latest 2)
-  {% endcomment %}
-
-  {% assign life_posts = "" | split: "" %}
-  {% for p in site.posts %}
-    {% assign cats = p.categories | join: " " | downcase %}
-    {% if cats contains "life" %}
-      {% assign life_posts = life_posts | push: p %}
-    {% endif %}
-  {% endfor %}
-  {% assign life_latest = life_posts | slice: 0, 2 %}
-
-  <h2>Life</h2>
-  <div class="entries-list">
-    {% if life_latest.size > 0 %}
-      {% for post in life_latest %}
-        {% include archive-single.html type="list" %}
-      {% endfor %}
-    {% else %}
-      <p style="color: rgba(0,0,0,0.6);">No life posts yet.</p>
-    {% endif %}
-  </div>
-
+<div class="jp-sections">
+<section class="jp-section" data-section="history">
+<h2>History</h2>
+{% include jp-grid.html topic="history" home=true %}
+<div class="jp-more"><a href="{{ '/browse/history/' | relative_url }}" aria-label="View more History">View more →</a></div>
+</section>
+<section class="jp-section" data-section="development">
+<h2>Development</h2>
+{% include jp-grid.html topic="development" home=true %}
+<div class="jp-more"><a href="{{ '/browse/development/' | relative_url }}" aria-label="View more Development">View more →</a></div>
+</section>
+<section class="jp-section" data-section="recent">
+<h2>Recent Posts</h2>
+{% include jp-grid.html topic="recent" home=true %}
+<div class="jp-more"><a href="{{ '/browse/recent/' | relative_url }}" aria-label="View more Recent Posts">View more →</a></div>
+</section>
+<section class="jp-section" data-section="notes">
+<h2>Notes</h2>
+{% include jp-grid.html topic="notes" home=true %}
+<div class="jp-more"><a href="{{ '/browse/notes/' | relative_url }}" aria-label="View more Notes">View more →</a></div>
+</section>
 </div>

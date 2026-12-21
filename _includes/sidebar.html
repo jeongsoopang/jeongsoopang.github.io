@@ -1,13 +1,30 @@
-{%- comment -%}
-  Sidebar override: always render navigation via nav_list_group.html (our overridden file)
-{%- endcomment -%}
-
+<link rel="stylesheet" href="{{ '/assets/css/jp-reading.css' | relative_url }}">
 <div class="sidebar sticky">
-  {%- if page.author_profile or layout.author_profile -%}
-    {%- include author-profile.html -%}
-  {%- endif -%}
-
-  {%- if page.sidebar and page.sidebar.nav -%}
-    {%- include nav_list_group.html nav=page.sidebar.nav -%}
-  {%- endif -%}
+{% if page.author_profile or layout.author_profile %}{% include author-profile.html %}{% endif %}
+{% if page.sidebar.nav == 'sidebar' %}
+<nav class="jp-nav" aria-label="Blog categories">
+{% for block in site.data.navigation.sidebar %}
+<section>
+<div class="jp-group">{{ block.title }}</div>
+{% for entry in block.children %}
+{% if entry.key %}{% assign jp_total = site.posts | where_exp: "doc", "doc.jp_keys contains entry.key" | size %}{% endif %}
+{% if entry.years %}
+<details open>
+<summary>{{ entry.title }} <small>{{ jp_total }}</small></summary>
+<div class="jp-years">
+<a href="{{ entry.url | relative_url }}">All Papers</a>
+{% for yr in entry.years %}
+{% assign jp_n = site.posts | where_exp: "doc", "doc.jp_keys contains yr.key" | size %}
+<a href="{{ yr.url | relative_url }}" {% if page.url == yr.url %}aria-current="page"{% endif %}>{{ yr.year }} Papers <small>{{ jp_n }}</small></a>
+{% endfor %}
+</div>
+</details>
+{% else %}
+<a href="{{ entry.url | relative_url }}" {% if entry.url == page.url %}aria-current="page"{% endif %}>{{ entry.title }} {% if entry.key %}<small>{{ jp_total }}</small>{% endif %}</a>
+{% endif %}
+{% endfor %}
+</section>
+{% endfor %}
+</nav>
+{% elsif page.sidebar.nav %}{% include nav_list_group.html nav=page.sidebar.nav %}{% endif %}
 </div>
