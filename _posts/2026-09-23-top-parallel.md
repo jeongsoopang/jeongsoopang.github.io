@@ -20,8 +20,8 @@ tags:
 paper_year: 2026
 ---
 
-**Jiajun Yu, Nanhe Chen, Guodong Liu, Chao Xu, Fei Gao and Yanjun Cao**  
-*IEEE Robotics and Automation Letters 10(12), 2025*  
+**Jiajun Yu, Nanhe Chen, Guodong Liu, Chao Xu, Fei Gao and Yanjun Cao**<br>
+*IEEE Robotics and Automation Letters 10(12), 2025*<br>
 [DOI 10.1109/LRA.2025.3626237](https://doi.org/10.1109/LRA.2025.3626237) · [Full text](https://arxiv.org/pdf/2507.10290)
 
 Suppose a drone must draw a continuous picture in the sky. Hundreds of small curves describe the artwork, and a single kink can demand a violent correction. Could many processors design separate curves at the same time and still produce one smooth flight? TOP makes the joins between curves into explicit decisions that neighbouring computations must agree on.

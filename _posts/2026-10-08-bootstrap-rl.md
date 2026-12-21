@@ -20,8 +20,8 @@ tags:
 paper_year: 2024
 ---
 
-**Jiaxu Xing, Angel Romero, Leonard Bauersfeld and Davide Scaramuzza**  
-*Conference on Robot Learning 2024, PMLR 270 (2025)*  
+**Jiaxu Xing, Angel Romero, Leonard Bauersfeld and Davide Scaramuzza**<br>
+*Conference on Robot Learning 2024, PMLR 270 (2025)*<br>
 [Paper](https://proceedings.mlr.press/v270/xing25a.html) · [Project](https://bootstrap-rl-with-il.github.io/)
 
 A trainee racing pilot may know what to do when a gate is centred in the camera. What happens when a gust pushes the aircraft sideways and half the gate disappears? Xing and colleagues use imitation to get a visual controller through its first laps. Then they let the controller improve by experiencing the consequences of its own decisions.
@@ -85,7 +85,7 @@ Consider a left turn where the next frame goes black. The history still contains
 
 ### Starting from scratch versus starting from imitation
 
-Table 1 of the conference paper averages over observation histories. The following percentages are simulated success rates for the image-based policies. Figure 8 in this table's first column name refers to the shape of a course.
+Table 1 of the conference paper averages over observation histories. The following percentages are simulated success rates for the image-based policies. The three tracks have different turn sequences.
 
 | Training | Figure-eight | Split-S | Kidney |
 |---|---:|---:|---:|

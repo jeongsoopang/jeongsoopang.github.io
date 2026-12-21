@@ -20,8 +20,8 @@ tags:
 paper_year: 2026
 ---
 
-**Xiyu Fan, Minghao Lu, Bowen Xu and Peng Lu**  
-*IEEE Robotics and Automation Letters, 2025*  
+**Xiyu Fan, Minghao Lu, Bowen Xu and Peng Lu**<br>
+*IEEE Robotics and Automation Letters, 2025*<br>
 [DOI 10.1109/LRA.2025.3547306](https://doi.org/10.1109/LRA.2025.3547306) · [Full text](https://arxiv.org/pdf/2503.14352)
 
 A ball appears two metres to the left of a hovering drone. It might be falling away, coming straight at the propellers or passing safely behind. A single range reading barely distinguishes those cases. Fan and colleagues arrange a short history of laser measurements into a picture in which the shape of a streak carries information about motion.

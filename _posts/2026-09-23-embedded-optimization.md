@@ -20,8 +20,8 @@ tags:
 paper_year: 2025
 ---
 
-**Zhichao Han, Long Xu, Liuao Pei and Fei Gao**  
-*IEEE Robotics and Automation Letters, 2025*  
+**Zhichao Han, Long Xu, Liuao Pei and Fei Gao**<br>
+*IEEE Robotics and Automation Letters, 2025*<br>
 [DOI 10.1109/LRA.2025.3595077](https://doi.org/10.1109/LRA.2025.3595077) · [Technical report](https://arxiv.org/abs/2405.07736) · [Project and flights](https://zju-fast-lab.github.io/e2e_opt/)
 
 If a drone can see a gap between two trees, why can't a neural network simply draw the route through it? The same bend might be comfortable at walking speed and physically impossible a second later at racing speed. Han and colleagues let a network describe where a curve may go and give a numerical solver responsibility for its shape and timing.
@@ -82,6 +82,8 @@ Suppose two predicted corridors both miss the tree. One forces an abrupt reversa
 The authors make the optimization **differentiable**. During training they ask how a small change to a predicted sphere would change the solved trajectory and, in turn, the training loss. A gradient summarizes those sensitivities. Passing it back through the network encourages future corridors that admit better motion.
 
 One could store every step of the solver and trace those changes backward. The authors instead differentiate the condition that the slope of the penalized objective vanishes at a local optimum (Eqs. 15–18). Think of a bend close to the side of a sphere. Moving that active boundary may change the bend immediately. Moving a remote boundary may do nothing. Solving a local system of equations estimates this effect without retaining the entire solver history.
+
+The training objective also penalizes regions that intersect obstacles and asks the predicted spheres to accommodate the optimized points. Training begins with reference primitives and gradually reduces reliance on those demonstrations. This matters because the offline planner occasionally produces unsafe local solutions.
 
 Onboard, the network proposes regions, the solver constructs timed trajectories and the aircraft begins following a selected motion. New depth measurements let the system revise the decision. The backward calculation that trained the network stays off the flight computer.
 

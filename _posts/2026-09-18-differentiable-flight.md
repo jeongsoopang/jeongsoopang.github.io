@@ -20,8 +20,8 @@ tags:
 paper_year: 2025
 ---
 
-**Yuang Zhang, Yu Hu, Yunlong Song, Danping Zou and Weiyao Lin**  
-*Nature Machine Intelligence 7, 954–966, 2025*  
+**Yuang Zhang, Yu Hu, Yunlong Song, Danping Zou and Weiyao Lin**<br>
+*Nature Machine Intelligence 7, 954–966, 2025*<br>
 [DOI 10.1038/s42256-025-01048-0](https://doi.org/10.1038/s42256-025-01048-0) · [Full text](https://arxiv.org/pdf/2407.10648) · [Code](https://github.com/HenryHuYu/DiffPhysDrone)
 
 A drone clips a branch. Was the last steering correction too small, or should the drone have started turning half a second earlier? A simulator normally tells us what happened after each command. Zhang and colleagues build one that can also estimate how changing an earlier command would change a later near miss. That extra information becomes a teaching signal for a visual pilot.
@@ -81,7 +81,7 @@ Repeatedly multiplying sensitivities can make a distant signal overwhelmingly la
 
 ### From one pilot to several
 
-During deployment the vehicle runs the forward network. It has no need to replay the flight backward. Low-level control translates the thrust request into aircraft motion. The real vehicle's drag and response differ from an ideal point, so the authors calibrate the model and vary conditions during training.
+During deployment the vehicle runs the forward network. It has no need to replay the flight backward. Low-level control translates the thrust request into aircraft motion. The aircraft described in the manuscript uses a RealSense D435i at 15 Hz and an 11 g single-board computer (Hardware setup). The real vehicle's drag and response differ from an ideal point, so the authors calibrate the model and vary conditions during training.
 
 Other aircraft can appear in the depth observations as moving obstacles. Imagine two vehicles attempting to use the same opening. Moving forward becomes costly for one as the other approaches. Slowing down can reduce the immediate collision cost while allowing progress soon afterward. Waiting and following can therefore emerge without a central scheduler assigning passage times.
 

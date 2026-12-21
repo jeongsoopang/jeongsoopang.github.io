@@ -20,8 +20,8 @@ tags:
 paper_year: 2026
 ---
 
-**Yude Li, Zhexuan Zhou, Huizhe Li, Youmin Gong and Jie Mei**  
-*IEEE International Conference on Robotics and Automation (ICRA), 2026*  
+**Yude Li, Zhexuan Zhou, Huizhe Li, Youmin Gong and Jie Mei**<br>
+*IEEE International Conference on Robotics and Automation (ICRA), 2026*<br>
 [Paper](https://arxiv.org/abs/2509.13816) · [DOI 10.1109/ICRA57385.2026.11695903](https://doi.org/10.1109/ICRA57385.2026.11695903) · [Project](https://hitsz-mas.github.io/Agile-Asynch-Nav/)
 
 Between two laser scans a flying robot may need to make ten steering decisions. Should it wait for another picture of the world, repeat its last command, or reconsider the old picture in light of how far it has moved? Li and colleagues teach a controller to use a small but surprisingly useful piece of information alongside the picture. They tell it how old the picture is.
@@ -45,7 +45,7 @@ The paper asks whether one learned navigation system can use slow environmental 
 
 ### Turn a scan into reusable features
 
-Think of marking directions on the inside of a globe centred on the drone. One angle goes around the horizon and another measures elevation. Sorting laser returns into angular bins turns an irregular cloud into a rectangular array. Nearby cells usually represent nearby viewing directions, which makes it practical to detect spatial patterns using small sliding filters.
+Think of marking directions on the inside of a globe centred on the drone. One angle goes around the horizon and another measures elevation. Sorting laser returns into angular bins turns an irregular cloud into a rectangular array. Each bin stores the nearest return or the sensor range limit if empty. Nearby cells usually represent nearby viewing directions, which makes it practical to detect spatial patterns using small sliding filters.
 
 A convolutional neural network applies those filters and produces a compact list of 32 numbers. These learned features summarize aspects of the scene relevant to steering. They need to be recomputed only when the perception side receives new data. The faster control side reuses the latest result and keeps its measurement time.
 

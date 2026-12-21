@@ -20,8 +20,8 @@ tags:
 paper_year: 2025
 ---
 
-**Mingyang Wang, Qianhao Wang, Ze Wang, Yuman Gao, Jingping Wang, Can Cui, Yuan Li, Ziming Ding, Kaiwei Wang, Chao Xu and Fei Gao**  
-*Science Robotics 10(101), eadp9905, 2025*  
+**Mingyang Wang, Qianhao Wang, Ze Wang, Yuman Gao, Jingping Wang, Can Cui, Yuan Li, Ziming Ding, Kaiwei Wang, Chao Xu and Fei Gao**<br>
+*Science Robotics 10(101), eadp9905, 2025*<br>
 [DOI 10.1126/scirobotics.adp9905](https://doi.org/10.1126/scirobotics.adp9905) · [Author code](https://github.com/ZJU-FAST-Lab/Aerobatic-Planner)
 
 An aircraft can arrive at the right place at the right time and still miss the point of a freestyle manoeuvre. The pilot may want the vehicle inverted above a gate, upright on exit and ready for another loop. Wang and colleagues investigate how to express those intentions precisely enough for a computer to turn them into an executable flight.

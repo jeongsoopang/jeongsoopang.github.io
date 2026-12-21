@@ -20,8 +20,8 @@ tags:
 paper_year: 2026
 ---
 
-**Chao Qin, Jiaxu Xing, Rudolf Reiter, Angel Romero, Yifan Lin, Hugh H.-T. Liu and Davide Scaramuzza**  
-*arXiv preprint 2603.04305, 2026*  
+**Chao Qin, Jiaxu Xing, Rudolf Reiter, Angel Romero, Yifan Lin, Hugh H.-T. Liu and Davide Scaramuzza**<br>
+*arXiv preprint 2603.04305, 2026*<br>
 [Paper](https://arxiv.org/abs/2603.04305)
 
 A racing drone can fly sideways, even backward, while its camera points somewhere else. That freedom creates an unusual choice. Should the camera face the next gate, point along the future path, or look back at landmarks that help locate the drone? Qin and colleagues give those choices different mathematical meanings and test what happens when the controller has to fly with imperfect information.
@@ -105,7 +105,7 @@ Tracking error here is the root mean square distance error, which gives large mi
 
 ### Indoor flights
 
-The real aircraft used motion capture for online state feedback. Figure 19 reports average MPCTC tracking error around 7 cm, with peak error under 23 cm at speeds reaching 9.8 m/s. The authors separately assessed images from the onboard camera. In Figure 22, FOV left no gate visible for 12.1% of the evaluated interval. Combining FOV and PUM reduced that to 7.7%. The simulated navigation success rate should stay separate from this hardware evidence.
+The real aircraft used motion capture for online state feedback. Figure 19 reports average MPCTC tracking error around 7 cm, with peak error around 23 cm at speeds reaching 9.8 m/s. The authors separately assessed images from the onboard camera. In Figure 22, FOV left no gate visible for 12.1% of the evaluated interval. Combining FOV and PUM reduced that to 7.7%. The simulated navigation success rate should stay separate from this hardware evidence.
 
 ## 4. Limitations
 

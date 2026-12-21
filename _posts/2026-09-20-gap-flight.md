@@ -20,8 +20,8 @@ tags:
 paper_year: 2026
 ---
 
-**Tianyue Wu, Guangtong Xu, Zihan Wang, Junxiao Lin, Tianyang Chen, Yuze Wu, Zhichao Han, Zhiyang Liu and Fei Gao**  
-*Science Robotics, 2026*  
+**Tianyue Wu, Guangtong Xu, Zihan Wang, Junxiao Lin, Tianyang Chen, Yuze Wu, Zhichao Han, Zhiyang Liu and Fei Gao**<br>
+*Science Robotics, 2026*<br>
 [DOI 10.1126/scirobotics.aeb0180](https://doi.org/10.1126/scirobotics.aeb0180) · [Full text](https://arxiv.org/pdf/2604.05828) · [Research data](https://doi.org/10.5281/zenodo.18005929)
 
 Threading a needle would be much harder if tilting the needle also changed the direction your hand accelerated. A quadrotor faces exactly this coupling. Wu and colleagues teach a simulated aircraft how to line up its entire body with a narrow opening, then teach another controller to reproduce the manoeuvre from a camera and onboard measurements.
@@ -75,7 +75,7 @@ The deployed student sees a 320 × 256 mask highlighting the gap. Removing textu
 
 During **policy distillation**, the student flies in simulation and the teacher supplies the action it would choose at each visited state. The paper uses a variant of the interactive imitation method DAgger with samples from the current policy. When the student drifts left, it learns what to do from that unfamiliar position. A collection of perfect teacher flights could contain few such recoveries.
 
-Training varies simulated conditions and adds disturbances. This exposes the student to changes in relative motion even with a stationary training target. A separate prediction indicates whether the entire aircraft has crossed, allowing recovery control to take over.
+Training varies simulated conditions and adds disturbances. This exposes the student to changes in relative motion even with a stationary training target. The 60 Hz observation stream gives fewer views per metre as speed rises. A separate prediction indicates whether the entire aircraft has crossed, allowing recovery control to take over.
 
 ### Two tilted openings in a row
 
@@ -104,7 +104,7 @@ The opening in Figure 2 measured 20 × 60 cm. An aligned aircraft 10 cm high has
   <figcaption>Redrawn from the physical pitch trials described with Fig. 2. Each row represents 15 attempts.</figcaption>
 </figure>
 
-The larger pitch angles were harder in these trials. With fifteen attempts per setting, one outcome changes the percentage by nearly seven points. That limits the precision of comparisons between nearby angles.
+The pitch trials used a separately trained policy. The frame could disappear from the camera during braking because of its limited vertical field of view. The larger pitch angles were harder in these trials. With fifteen attempts per setting, one outcome changes the percentage by nearly seven points. That limits the precision of comparisons between nearby angles.
 
 ### Moving and consecutive targets
 

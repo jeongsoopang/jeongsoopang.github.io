@@ -20,8 +20,8 @@ tags:
 paper_year: 2024
 ---
 
-**Guangyu Zhao, Tianyue Wu, Yeke Chen and Fei Gao**  
-*IEEE Robotics and Automation Letters, 2024*  
+**Guangyu Zhao, Tianyue Wu, Yeke Chen and Fei Gao**<br>
+*IEEE Robotics and Automation Letters, 2024*<br>
 [DOI 10.1109/LRA.2024.3421789](https://doi.org/10.1109/LRA.2024.3421789) · [Full text](https://arxiv.org/pdf/2403.04586)
 
 A drone approaches the end of a wall. The space beside it looks clear, yet the camera cannot see around the corner. By the time a hidden pillar appears, the aircraft may have too little room to brake. Zhao and colleagues ask whether a pilot can learn to recognize that uncertainty and temporarily lower the speed available to a conventional planner.

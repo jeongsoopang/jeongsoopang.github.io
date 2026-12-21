@@ -20,8 +20,8 @@ tags:
 paper_year: 2022
 ---
 
-**Elia Kaufmann, Leonard Bauersfeld and Davide Scaramuzza**  
-*IEEE International Conference on Robotics and Automation (ICRA), 2022*  
+**Elia Kaufmann, Leonard Bauersfeld and Davide Scaramuzza**<br>
+*IEEE International Conference on Robotics and Automation (ICRA), 2022*<br>
 [Paper](https://arxiv.org/abs/2202.10796) · [DOI 10.1109/ICRA46639.2022.9811564](https://doi.org/10.1109/ICRA46639.2022.9811564) · [Flight video](https://youtu.be/zqdfVq2uWUA)
 
 A learned pilot can ask a drone to move left, tell it how quickly to bank, or change the thrust of each propeller. All three requests could start the same turn. They leave very different amounts of work to the onboard electronics. Kaufmann and colleagues compare these interfaces under accurate simulation, unexpected delays and real flight conditions.
@@ -85,7 +85,7 @@ The reward penalizes differences between actual and desired state, deviations fr
 
 A second simulator uses a more detailed aerodynamic model that estimates forces on parts of the propeller blades. Its 20 ms control delay equals one update interval of a 50 Hz learned policy. In a separate sweep the authors change delay to isolate its effect.
 
-For intuition, an aircraft travelling at 12 m/s covers 24 cm in 20 ms. This illustrative distance is along the direction of travel. It is not a prediction of tracking error. A controller that anticipates motion can partly compensate, while one correcting a rapidly changing attitude from stale feedback may struggle even during a small displacement.
+For intuition, an aircraft travelling at 12 m/s covers 24 cm in 20 ms. This illustrative calculation measures travel along the path. Tracking error depends on how the aircraft responds. A controller that anticipates motion can partly compensate, while one correcting a rapidly changing attitude from stale feedback may struggle even during a small displacement.
 
 ## 3. Experimental Results
 
